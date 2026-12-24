@@ -21,7 +21,8 @@ The site is live at https://khar-cyborg.github.io/christ-gospel-church-website/ 
 | Address, phone numbers, WhatsApp number, service time, logo | `assets/js/config.js` |
 | UPI or bank details (they appear on the Connect page once filled in) | `giving` in `assets/js/config.js` |
 | Special service dates | `events` in `assets/js/config.js` |
-| Daily verses | `verses` in `assets/js/config.js` |
+| Daily verses for 2027, from the printed church calendar | `assets/js/daily-verses.js` |
+| Verses used on dates outside 2027 | `verses` in `assets/js/config.js` |
 | English wording | the HTML page itself |
 | Tamil wording | `assets/js/i18n-ta.js` |
 | Colours and fonts | top of `assets/css/styles.css` |

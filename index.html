@@ -125,6 +125,21 @@
             <ul class="mini-list" data-video-list="meditation" data-limit="3"></ul>
           </div>
         </div>
+        <div class="verse-calendar" data-verse-calendar hidden>
+          <div class="vc-intro">
+            <h3 data-i18n="home.verseCalTitle">A verse for every day of 2027</h3>
+            <p data-i18n="home.verseCalBody">From our church calendar. Choose a date to read its verse.</p>
+          </div>
+          <div class="vc-picker">
+            <div class="vc-head">
+              <button class="vc-step" type="button" data-vc-step="-1" aria-label="Previous month" data-i18n-attr="aria-label:home.versePrev">‹</button>
+              <p class="vc-month" data-vc-month aria-live="polite"></p>
+              <button class="vc-step" type="button" data-vc-step="1" aria-label="Next month" data-i18n-attr="aria-label:home.verseNext">›</button>
+            </div>
+            <div class="vc-grid" data-vc-grid></div>
+          </div>
+          <div class="verse-card" data-vc-verse aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
@@ -242,6 +257,7 @@
 
   <footer id="site-footer" class="site-footer"></footer>
   <script src="assets/js/videos.js"></script>
+  <script src="assets/js/daily-verses.js"></script>
   <script src="assets/js/i18n-ta.js"></script>
   <script src="assets/js/main.js"></script>
 </body>

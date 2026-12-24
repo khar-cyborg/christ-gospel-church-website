@@ -227,6 +227,28 @@ html[lang='ta'] .verse-text { line-height: 1.85; }
 .mini-list .video-meta { font-size: .82rem; }
 @media (max-width: 860px) { .today { grid-template-columns: minmax(0, 1fr); } }
 
+/* Verse calendar */
+.verse-date { margin-bottom: .6em; font-size: .95rem; color: var(--on-dark-muted); }
+.verse-calendar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(24px, 4vw, 56px); margin-top: clamp(36px, 5vw, 64px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); align-items: stretch; }
+.verse-calendar[hidden] { display: none; }
+.vc-intro { grid-column: 1 / -1; }
+.vc-intro p { margin-top: .4em; color: var(--muted); }
+.vc-picker { padding: clamp(12px, 2vw, 20px); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.vc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.vc-month { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--ink); }
+.vc-step { width: 44px; height: 44px; border: 1.5px solid var(--line); border-radius: var(--radius); background: none; color: var(--indigo); font-size: 1.5rem; line-height: 1; }
+.vc-step:hover:not(:disabled) { border-color: var(--indigo); }
+.vc-step:disabled { opacity: .35; cursor: default; }
+.vc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.vc-weekday { padding: 4px 0; font-size: .85rem; color: var(--muted); }
+.vc-day { min-height: 44px; padding: 0; border: 1.5px solid transparent; border-radius: var(--radius); background: none; font-weight: 500; }
+.vc-day:hover { background: var(--indigo-soft); }
+.vc-day[aria-current='date'] { border-color: var(--red); }
+.vc-day[aria-pressed='true'] { background: var(--indigo); color: #fff; }
+.verse-calendar .verse-card { display: flex; flex-direction: column; justify-content: center; }
+.verse-calendar .verse-text { font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+@media (max-width: 860px) { .verse-calendar { grid-template-columns: minmax(0, 1fr); } }
+
 /* Video cards */
 .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: clamp(20px, 2.6vw, 32px) clamp(16px, 2vw, 24px); }
 .video-card a { display: block; text-decoration: none; height: 100%; }

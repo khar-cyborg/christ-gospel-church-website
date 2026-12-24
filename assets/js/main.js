@@ -107,15 +107,65 @@
   }
 
   /* ---------- Verse of the day ---------- */
+  const DAILY = window.CGC_DAILY_VERSES || {};
+  const LONG_DATE = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+  const todayIso = () => new Date(Date.now() + IST_OFFSET_MS).toISOString().slice(0, 10);
+  const verseHtml = (verse, date) => `<p class="verse-date">${escapeHtml(formatDate(date, LONG_DATE))}</p>
+    <p class="verse-text">${escapeHtml(verse[lang])}</p><p class="verse-ref">${escapeHtml(verse.ref[lang])}</p>`;
+
+  // The printed calendar's verse for the date; outside its year, one of the verses in config.js.
+  function verseFor(date) {
+    if (DAILY[date]) return DAILY[date];
+    const dayOfYear = Math.floor((Date.parse(date) - Date.UTC(Number(date.slice(0, 4)), 0, 0)) / 86400000);
+    return C.verses[dayOfYear % C.verses.length];
+  }
   function renderVerse() {
-    const ist = new Date(Date.now() + IST_OFFSET_MS);
-    const dayOfYear = Math.floor((Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()) - Date.UTC(ist.getUTCFullYear(), 0, 0)) / 86400000);
-    const verse = C.verses[dayOfYear % C.verses.length];
-    $$('[data-verse]').forEach(el => {
-      el.innerHTML = `<p class="verse-text">${escapeHtml(verse[lang])}</p><p class="verse-ref">${escapeHtml(verse.ref[lang])}</p>`;
-    });
+    const today = todayIso();
+    $$('[data-verse]').forEach(el => { el.innerHTML = verseHtml(verseFor(today), today); });
   }
   renderers.push(renderVerse);
+
+  /* ---------- Verse calendar: pick any date ---------- */
+  const verseCalendar = $('[data-verse-calendar]');
+  const verseDates = Object.keys(DAILY).sort();
+  if (verseCalendar && verseDates.length) {
+    const months = [...new Set(verseDates.map(date => date.slice(0, 7)))];
+    const grid = $('[data-vc-grid]', verseCalendar);
+    const title = $('[data-vc-month]', verseCalendar);
+    const panel = $('[data-vc-verse]', verseCalendar);
+    const steps = $$('[data-vc-step]', verseCalendar);
+    let selected = DAILY[todayIso()] ? todayIso() : verseDates[0];
+    let month = selected.slice(0, 7);
+
+    const renderCalendar = () => {
+      const today = todayIso();
+      const dates = verseDates.filter(date => date.startsWith(month));
+      const blanks = new Date(`${dates[0]}T00:00:00Z`).getUTCDay();
+      // 3 January 2027 is a Sunday, so these seven dates give the weekday names.
+      const weekdays = [3, 4, 5, 6, 7, 8, 9].map(day => formatDate(`2027-01-0${day}`, { weekday: 'short' }));
+      title.textContent = formatDate(dates[0], { month: 'long', year: 'numeric' });
+      grid.innerHTML = weekdays.map(name => `<span class="vc-weekday" aria-hidden="true">${escapeHtml(name)}</span>`).join('')
+        + dates.map((date, i) => `<button class="vc-day" type="button" data-vc-date="${date}" aria-pressed="${date === selected}"${date === today ? ' aria-current="date"' : ''} aria-label="${escapeHtml(formatDate(date, LONG_DATE))}"${i === 0 ? ` style="grid-column-start:${blanks + 1}"` : ''}>${Number(date.slice(8))}</button>`).join('');
+      steps.forEach(button => { button.disabled = !months[months.indexOf(month) + Number(button.dataset.vcStep)]; });
+      panel.innerHTML = verseHtml(DAILY[selected], selected);
+    };
+
+    verseCalendar.addEventListener('click', event => {
+      const step = event.target.closest('[data-vc-step]');
+      const day = event.target.closest('[data-vc-date]');
+      if (step) {
+        month = months[months.indexOf(month) + Number(step.dataset.vcStep)];
+        selected = verseDates.find(date => date.startsWith(month));
+        renderCalendar();
+      } else if (day) {
+        selected = day.dataset.vcDate;
+        renderCalendar();
+        $(`[data-vc-date="${selected}"]`, grid).focus();
+      }
+    });
+    verseCalendar.hidden = false;
+    renderers.push(renderCalendar);
+  }
 
   /* ---------- Video helpers ---------- */
   const EVENT_NAMES = {
