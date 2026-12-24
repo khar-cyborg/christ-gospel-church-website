@@ -41,7 +41,7 @@ Then upload `assets/js/videos.js` again.
 
 Most facts come from the church's YouTube channel. A few things were inferred or written fresh, and the church should check them:
 
-- **Address wording.** The site uses "6" and "Cheran Ma Nagar" as supplied. The sign on the building reads "Door No. 6, 6(1), 6(2)" and "Cheran Maa Nagar".
+- **Address wording.** The site uses "6" and "Cheranma Nagar" as requested. The sign on the building reads "Door No. 6, 6(1), 6(2)" and "Cheran Maa Nagar".
 - **Photo captions.** `front-night.jpg` is captioned as Christmas (it has Christmas stars and a file date of 24 December 2025), and `sanctuary-stage.jpg` as "an anniversary" (it has anniversary decorations).
 - **Second phone, 098656 36486.** Taken from YouTube descriptions.
 - **WhatsApp.** Prayer requests go to 095787 78787. Check that this number uses WhatsApp.

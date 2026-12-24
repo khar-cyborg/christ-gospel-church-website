@@ -154,12 +154,27 @@ html[lang='ta'] .hero h1 { line-height: .88; font-stretch: 75%; }
 .hero h1 span { display: block; color: #ff6b70; }
 .hero .lede { margin-top: 1.4rem; color: var(--on-dark); max-width: 31em; }
 .hero .btn-row { margin-top: 1.8rem; }
-.hero-art { position: relative; z-index: 1; display: grid; place-items: center; }
-.globe-wrap { position: relative; width: min(100%, 520px); aspect-ratio: 1; }
-.globe-wrap canvas { width: 100%; height: 100%; }
-.hero-cross { position: absolute; left: 50%; top: -5%; bottom: -8%; width: 8.5%; transform: translateX(-50%); background: var(--red); box-shadow: 0 0 60px rgba(200, 30, 39, .45); }
-.hero-cross::after { content: ''; position: absolute; left: 50%; top: 21%; width: 410%; height: 8%; min-height: 0; transform: translateX(-50%); background: var(--red); }
-.status-card { position: absolute; right: 0; bottom: 6%; width: min(280px, 62%); padding: 18px 20px; background: var(--paper); color: var(--text); border-radius: var(--radius); border-top: 5px solid var(--red); box-shadow: 0 18px 44px rgba(0, 0, 0, .35); z-index: 3; }
+.hero-art { position: relative; z-index: 1; display: grid; justify-items: center; gap: 16px; }
+.globe-wrap { position: relative; width: min(100%, 480px); aspect-ratio: 680 / 620; container-type: inline-size; }
+.emblem-art { display: block; width: 100%; height: 100%; overflow: visible; }
+/* The church emblem with its rotating cross. Sizes follow assets/img/logo.jpg, where 100cqw is 680 logo pixels. */
+.hero-cross { position: absolute; inset: 0; perspective: 400cqw; perspective-origin: 50% 40%; pointer-events: none; }
+.cross-spin { position: absolute; inset: 0; transform-style: preserve-3d; animation: cross-spin 12s linear infinite; }
+@keyframes cross-spin { to { transform: rotateY(360deg); } }
+.beam { position: absolute; left: 50%; top: var(--y); width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2); transform-style: preserve-3d; }
+.beam-post { --w: 3.68cqw; --h: 31.2cqw; --d: 3.68cqw; --y: 15.15cqw; }
+.beam-arm { --w: 14.56cqw; --h: 3.82cqw; --d: 3.4cqw; --y: 20.44cqw; }
+.beam i { position: absolute; display: block; }
+.beam i:nth-child(1), .beam i:nth-child(2) { inset: 0; background: linear-gradient(#e2272f, #bd1a22); }
+.beam i:nth-child(1) { transform: translateZ(calc(var(--d) / 2)); }
+.beam i:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.beam i:nth-child(3), .beam i:nth-child(4) { top: 0; bottom: 0; left: calc((var(--w) - var(--d)) / 2); width: var(--d); background: linear-gradient(#a3161e, #7f0f16); }
+.beam i:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.beam i:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.beam i:nth-child(5), .beam i:nth-child(6) { left: 0; right: 0; top: calc((var(--h) - var(--d)) / 2); height: var(--d); }
+.beam i:nth-child(5) { background: #ef4e56; transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.beam i:nth-child(6) { background: #7f0f16; transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+.status-card { position: relative; width: min(100%, 480px); padding: 14px 18px; background: var(--paper); color: var(--text); border-radius: var(--radius); border-top: 5px solid var(--red); box-shadow: 0 18px 44px rgba(0, 0, 0, .35); z-index: 3; }
 .status-label { font-family: var(--font-display); font-weight: 600; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--red); display: flex; align-items: center; gap: .5em; }
 html[lang='ta'] .status-label { letter-spacing: 0; font-size: 1rem; }
 .status-when { font-family: var(--font-display); font-size: 1.2rem; font-stretch: 90%; line-height: 1.2; color: var(--ink); margin-top: .35em; }
@@ -169,13 +184,19 @@ html[lang='ta'] .status-label { letter-spacing: 0; font-size: 1rem; }
 .status-card .btn { margin-top: .7em; width: 100%; }
 .pulse { width: .7em; height: .7em; border-radius: 50%; background: var(--red); animation: pulse 1.6s infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(200, 30, 39, .55); } 70% { box-shadow: 0 0 0 10px rgba(200, 30, 39, 0); } 100% { box-shadow: 0 0 0 0 rgba(200, 30, 39, 0); } }
-@media (max-width: 860px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 28px; }
-  .hero-art { display: block; }
-  .globe-wrap { position: absolute; width: 118%; max-width: 620px; left: 34%; top: 12px; opacity: .3; pointer-events: none; }
-  .hero-art { position: static; }
-  .hero-cross { display: none; }
-  .status-card { position: relative; inset: auto; width: 100%; max-width: 420px; }
+html[lang='ta'] .status-when strong { font-size: 1.6rem; }
+@media (max-width: 1100px) {
+  .hero-inner { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 24px; min-height: 0; padding-block: 36px; }
+  .hero h1 { font-size: clamp(2.5rem, 6.6vw, 5.6rem); }
+  .hero .lede { font-size: clamp(1rem, 1.7vw, 1.15rem); }
+  .status-card { padding: 12px 14px; }
+}
+@media (max-width: 600px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 32px 28px; }
+  .hero h1 { font-size: clamp(3.4rem, 15vw, 5.6rem); }
+  .hero-art { display: contents; }
+  .globe-wrap { order: -1; justify-self: center; width: min(76vw, 340px); margin-bottom: 8px; }
+  .status-card { justify-self: start; max-width: 420px; padding: 14px 18px; }
 }
 
 /* Ribbon, taken from the band across the emblem */
@@ -378,10 +399,10 @@ html[lang='ta'] .page-head h1 { line-height: 1.12; font-size: clamp(2.05rem, 8.2
 .pillars p { margin-top: .5em; color: var(--muted); font-size: 1rem; }
 @media (max-width: 960px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .pillars { grid-template-columns: minmax(0, 1fr); } }
-.leaders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); max-width: 880px; }
 .leader { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.leader-photo { aspect-ratio: 16 / 10; background: var(--indigo-soft); overflow: hidden; }
-.leader-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.36); }
+.leader-photo { aspect-ratio: 1; background: var(--indigo-soft); overflow: hidden; }
+.leader-photo img { width: 100%; height: 100%; object-fit: cover; }
 .leader-body { padding: 18px 20px 22px; }
 .leader-role { font-family: var(--font-display); font-weight: 600; color: var(--red); font-size: 1rem; }
 .leader-body p:not(.leader-role) { margin-top: .5em; color: var(--muted); font-size: 1rem; }
