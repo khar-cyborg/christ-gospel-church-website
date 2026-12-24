@@ -27,6 +27,8 @@ The site is live at https://khar-cyborg.github.io/christ-gospel-church-website/ 
 | Tamil wording | `assets/js/i18n-ta.js` |
 | Colours and fonts | top of `assets/css/styles.css` |
 
+After changing anything in `assets/css` or `assets/js`, change the `?v=20261224` number on those links in every `.html` file (find and replace across the folder). This makes browsers load the new files straight away instead of a saved old copy.
+
 ## Keeping videos current
 
 The "Today's meditation" and "Latest service" players always show the newest upload, with no work needed. The searchable library is a saved list, so refresh it now and then:
